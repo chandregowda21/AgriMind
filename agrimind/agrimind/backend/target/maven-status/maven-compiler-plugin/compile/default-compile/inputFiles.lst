@@ -1,0 +1,10 @@
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\dto\FarmDataRequest.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\model\FarmData.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\service\PredictionService.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\AgriMindApplication.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\controller\FarmController.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\repository\FarmDataRepository.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\dto\PredictionResponse.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\model\SensorHistory.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\config\WebConfig.java
+F:\iot projects\agrimind\agrimind\backend\src\main\java\com\agrimind\repository\SensorHistoryRepository.java

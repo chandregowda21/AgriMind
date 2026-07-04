@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 AgriMind — Smart Agriculture Decision Support</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- ======= NAVIGATION ======= -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🌾</span>
+            <span class="brand-text">AgriMind</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="input">Input Data</a>
+            <a href="#" class="nav-link" data-page="dashboard">Dashboard</a>
+        </div>
+        <div class="nav-actions">
+            <span class="backend-status" id="backendStatus" title="Backend connection status">●</span>
+            <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">
+                <span class="toggle-icon">☀️</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ======= HOME PAGE ======= -->
+    <section class="page active" id="page-home">
+        <div class="hero">
+            <div class="hero-bg">
+                <div class="hero-orb orb-1"></div>
+                <div class="hero-orb orb-2"></div>
+                <div class="hero-orb orb-3"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge">AI-Powered Agriculture</div>
+                <h1 class="hero-title">
+                    Grow Smarter.<br>
+                    <span class="accent">Farm Better.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Real-time soil intelligence and AI-driven recommendations for irrigation, 
+                    crop selection, and fertilization. Designed for the modern farmer.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="showPage('input')">
+                        Start Analysis <span class="btn-arrow">→</span>
+                    </button>
+                    <button class="btn-ghost" onclick="showPage('dashboard')">
+                        View Dashboard
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="stats-float">
+                    <div class="stat-card">
+                        <span class="stat-icon">💧</span>
+                        <span class="stat-label">Irrigation AI</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🌱</span>
+                        <span class="stat-label">Crop Advisor</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🧪</span>
+                        <span class="stat-label">Fertilizer Guide</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2 class="section-title">How AgriMind Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📡</div>
+                    <h3>Sensor Input</h3>
+                    <p>Enter soil moisture, temperature, humidity, and soil type data from your field sensors or manual readings.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our decision engine analyzes your data against agronomic databases to generate tailored recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Live Dashboard</h3>
+                    <p>Visualize trends over time with interactive charts. Track moisture, temperature, and humidity history.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Smart Alerts</h3>
+                    <p>Receive automated warnings for critical conditions like drought stress or waterlogging risks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= INPUT PAGE ======= -->
+    <section class="page" id="page-input">
+        <div class="page-container">
+            <div class="page-header">
+                <h2 class="page-title">Field Data Input</h2>
+                <p class="page-subtitle">Enter your sensor readings to generate AI recommendations</p>
+            </div>
+
+            <div class="form-layout">
+                <div class="form-card glass">
+                    <form id="farmForm" novalidate>
+                        <div class="form-group">
+                            <label for="soilType" class="form-label">
+                                🪨 Soil Type
+                            </label>
+                            <select id="soilType" name="soilType" class="form-select" required>
+                                <option value="" disabled selected>Select soil type...</option>
+                                <option value="Loamy">Loamy Soil</option>
+                                <option value="Clay">Clay Soil</option>
+                                <option value="Sandy">Sandy Soil</option>
+                                <option value="Silty">Silty Soil</option>
+                                <option value="Black">Black Soil (Regur)</option>
+                                <option value="Red Laterite">Red / Laterite Soil</option>
+                            </select>
+                            <span class="field-error" id="err-soilType"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="moisture" class="form-label">
+                                    💧 Soil Moisture (%)
+                                </label>
+                                <input type="number" id="moisture" name="moisture"
+                                    class="form-input" placeholder="0 – 100"
+                                    min="0" max="100" step="0.1" required>
+                                <div class="progress-wrap">
+                                    <div class="progress-bar" id="moistureBar"></div>
+                                </div>
+                                <span class="field-error" id="err-moisture"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="temperature" class="form-label">
+                                    🌡️ Temperature (°C)
+                                </label>
+                                <input type="number" id="temperature" name="temperature"
+                                    class="form-input" placeholder="-10 – 50"
+                                    min="-10" max="50" step="0.1" required>
+                                <span class="field-error" id="err-temperature"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="humidity" class="form-label">
+                                🌫️ Humidity (%)
+                            </label>
+                            <input type="number" id="humidity" name="humidity"
+                                class="form-input" placeholder="0 – 100"
+                                min="0" max="100" step="0.1" required>
+                            <div class="progress-wrap">
+                                <div class="progress-bar" id="humidityBar"></div>
+                            </div>
+                            <span class="field-error" id="err-humidity"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="submitBtn">
+                                <span class="btn-text">Analyze & Save</span>
+                                <span class="btn-loader hidden" id="btnLoader">⏳</span>
+                            </button>
+                            <button type="button" class="btn-ghost" id="simulateBtn">
+                                🎲 Simulate Data
+                            </button>
+                            <button type="button" class="btn-outline" id="clearBtn">
+                                ✕ Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-info">
+                    <div class="info-card glass">
+                        <h4>💡 Input Guide</h4>
+                        <ul class="info-list">
+                            <li><strong>Soil Moisture:</strong> 40–70% is optimal for most crops</li>
+                            <li><strong>Temperature:</strong> 20–35°C supports maximum growth</li>
+                            <li><strong>Humidity:</strong> 50–75% reduces disease risk</li>
+                            <li><strong>Warning:</strong> Moisture &lt; 35% or &gt; 85% triggers alerts</li>
+                        </ul>
+                    </div>
+                    <div class="info-card glass last-data" id="lastDataCard" style="display:none">
+                        <h4>🕒 Last Entry</h4>
+                        <div id="lastDataContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= DASHBOARD PAGE ======= -->
+    <section class="page" id="page-dashboard">
+        <div class="page-container">
+            <div class="page-header">
+                <h2 class="page-title">Smart Dashboard</h2>
+                <p class="page-subtitle">AI recommendations and sensor trends</p>
+                <button class="btn-ghost btn-sm" onclick="loadDashboardHistory()">↻ Refresh</button>
+            </div>
+
+            <!-- Alert Container -->
+            <div id="alertContainer"></div>
+
+            <!-- Prediction Cards -->
+            <div class="prediction-grid" id="predictionGrid">
+                <div class="prediction-card glass" id="card-irrigation">
+                    <div class="card-icon">💧</div>
+                    <div class="card-body">
+                        <h3 class="card-title">Irrigation</h3>
+                        <p class="card-value" id="val-irrigation">Submit data to see recommendations</p>
+                    </div>
+                    <div class="card-status" id="status-irrigation"></div>
+                </div>
+                <div class="prediction-card glass" id="card-crop">
+                    <div class="card-icon">🌱</div>
+                    <div class="card-body">
+                        <h3 class="card-title">Crop Recommendation</h3>
+                        <p class="card-value" id="val-crop">Submit data to see recommendations</p>
+                    </div>
+                </div>
+                <div class="prediction-card glass" id="card-fertilizer">
+                    <div class="card-icon">🧪</div>
+                    <div class="card-body">
+                        <h3 class="card-title">Fertilizer</h3>
+                        <p class="card-value" id="val-fertilizer">Submit data to see recommendations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card glass">
+                    <div class="chart-header">
+                        <h3>Moisture Trend</h3>
+                        <span class="chart-badge">Last 10 readings</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="moistureChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass">
+                    <div class="chart-header">
+                        <h3>Temperature & Humidity</h3>
+                        <span class="chart-badge">Last 10 readings</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="tempHumidChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explanation -->
+            <div class="explanation-card glass" id="explanationCard" style="display:none">
+                <div class="explanation-header">
+                    <span class="explanation-icon">🔍</span>
+                    <h3>Analysis Explanation</h3>
+                </div>
+                <p id="explanationText"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= TOAST NOTIFICATION ======= -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ======= LOADING OVERLAY ======= -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
